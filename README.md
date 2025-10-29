@@ -1,3 +1,11 @@
+# Status
+> [!WARNING]
+> I found this approach to have a major failing in that the lambda would go to sleep and the first request after waking would lead to an unacceptable delay whilst connections were re-established.
+> I am not using CloudFlare tunnel with mTLS https://community.home-assistant.io/t/my-secure-ish-remote-access-alexa-but-no-port-forwarding/740807
+
+===============================================================================================================
+
+
 # Idea
 The basic idea of starting this was to implement Alexa integration with Home Assistant but without needing to expose my HA instance to the internet.
 
