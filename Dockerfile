@@ -1,4 +1,4 @@
-FROM public.ecr.aws/lambda/python:3.12 as builder
+FROM public.ecr.aws/lambda/python:3.12 AS builder
 WORKDIR /app
 COPY ./lambda_function.py .
 RUN pip install -t . urllib3[socks] awslambdaric
@@ -11,6 +11,7 @@ RUN chmod 755 /usr/local/bin/aws-lambda-rie
 # add custom hosts file
 COPY ./hosts /etc/hosts
 COPY ./custom_entrypoint /var/runtime/custom_entrypoint
+RUN chmod 755 /var/runtime/custom_entrypoint
 COPY --from=builder /app/ /var/task
 # Copy Tailscale binaries from the tailscale image on Docker Hub.
 COPY --from=docker.io/tailscale/tailscale:stable /usr/local/bin/tailscaled /var/runtime/tailscaled
